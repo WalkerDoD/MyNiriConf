@@ -1,0 +1,160 @@
+prefer-no-csd
+
+// Настройка устройств ввода
+input {
+    keyboard {
+        xkb {
+            layout "us,ru"
+            options "grp:win_space_toggle"
+        }
+    }
+    mouse {
+        accel-speed 0.0
+    }
+    focus-follows-mouse
+}
+
+// Настройка мониторов
+output "HDMI-A-1" {
+    mode "1920x1080@60"
+    scale 1.0
+    position x=0 y=0
+}
+
+output "DVI-D-1" {
+    mode "1280x1024@60"
+    scale 1.0
+    position x=-1280 y=0
+}
+
+// Настройка скроллинга, отступов и рамок
+layout {
+    gaps 4
+    center-focused-column "never"
+
+    default-column-width { proportion 0.5; }
+
+    focus-ring {
+        width 2
+        active-color "#cba6f7"
+        inactive-color "#45475a"
+    }
+
+    border {
+        off
+    }
+
+    struts {
+        left 4
+        right 4
+        top 4
+        bottom 4
+    }
+}
+
+// Правила окон
+window-rule {
+    geometry-corner-radius 10
+    clip-to-geometry true
+    draw-border-with-background false
+}
+
+window-rule {
+    match app-id="^kitty$"
+    open-maximized false
+    open-fullscreen false
+}
+
+// Переменные окружения и курсор
+environment {
+    XCURSOR_THEME "Cappie"
+    XCURSOR_SIZE "24"
+}
+
+cursor {
+    xcursor-theme "Cappie"
+    xcursor-size 24
+}
+
+// Автозапуск
+spawn-at-startup "noctalia"
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "font-name" "Departure Mono 12"
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "monospace-font-name" "Departure Mono 12"
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "document-font-name" "Departure Mono 12"
+spawn-at-startup "gsr-ui"
+
+// Постоянные рабочие столы 1-9
+workspace "1" { open-on-output "HDMI-A-1"; }
+workspace "2" { open-on-output "HDMI-A-1"; }
+workspace "3" { open-on-output "HDMI-A-1"; }
+workspace "4" { open-on-output "HDMI-A-1"; }
+workspace "5" { open-on-output "HDMI-A-1"; }
+workspace "6" { open-on-output "HDMI-A-1"; }
+workspace "7" { open-on-output "HDMI-A-1"; }
+workspace "8" { open-on-output "HDMI-A-1"; }
+workspace "9" { open-on-output "HDMI-A-1"; }
+
+// Оптимизация курсора для плавности и записи экрана
+debug {
+    disable-cursor-plane
+}
+
+// Горячие клавиши
+binds {
+    // Ваши основные приложения и управление окнами
+    Mod+Q      { spawn "kitty"; }
+    Mod+E      { spawn "nautilus" "--new-window"; }
+    Mod+B      { spawn "helium-browser"; }
+    Mod+C      { close-window; }
+    Mod+M      { quit; }
+    Alt+Return { fullscreen-window; }
+    Mod+O      { toggle-overview; }
+
+    // Меню и лаунчер Noctalia
+    Mod+R       { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+S       { spawn-sh "noctalia msg panel-toggle control-center"; }
+    Mod+Comma   { spawn-sh "noctalia msg settings-toggle"; }
+    Mod+L       { spawn-sh "noctalia msg session lock"; }
+    Mod+Shift+Q { spawn-sh "noctalia msg panel-toggle session"; }
+
+    // Громкость через Noctalia
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "noctalia msg volume-up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "noctalia msg volume-down"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "noctalia msg volume-mute"; }
+
+    // Скриншоты (мгновенно и только в буфер обмена)
+    Mod+Shift+S { spawn-sh "grim -g \"$(slurp)\" - | wl-copy"; }
+    Print       { spawn-sh "grim - | wl-copy"; }
+
+    // Навигация скроллом и микрофон
+    Mod+WheelScrollDown       cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp         cooldown-ms=150 { focus-workspace-up; }
+    Mod+Shift+WheelScrollDown                 { focus-column-right; }
+    Mod+Shift+WheelScrollUp                   { focus-column-left; }
+    Mod+Ctrl+WheelScrollDown                  { focus-monitor-right; }
+    Mod+Ctrl+WheelScrollUp                    { focus-monitor-left; }
+    Ctrl+bracketleft                          { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+
+    // Переключение между воркспейсами (1-9)
+    Mod+1 { focus-workspace "1"; }
+    Mod+2 { focus-workspace "2"; }
+    Mod+3 { focus-workspace "3"; }
+    Mod+4 { focus-workspace "4"; }
+    Mod+5 { focus-workspace "5"; }
+    Mod+6 { focus-workspace "6"; }
+    Mod+7 { focus-workspace "7"; }
+    Mod+8 { focus-workspace "8"; }
+    Mod+9 { focus-workspace "9"; }
+
+    // Перенос окна на воркспейс (1-9)
+    Mod+Shift+1 { move-column-to-workspace "1"; }
+    Mod+Shift+2 { move-column-to-workspace "2"; }
+    Mod+Shift+3 { move-column-to-workspace "3"; }
+    Mod+Shift+4 { move-column-to-workspace "4"; }
+    Mod+Shift+5 { move-column-to-workspace "5"; }
+    Mod+Shift+6 { move-column-to-workspace "6"; }
+    Mod+Shift+7 { move-column-to-workspace "7"; }
+    Mod+Shift+8 { move-column-to-workspace "8"; }
+    Mod+Shift+9 { move-column-to-workspace "9"; }
+}
